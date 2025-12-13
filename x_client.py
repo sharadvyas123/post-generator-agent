@@ -4,19 +4,32 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-API_KEY = os.getenv("API_KEY")
-API_KEY_SECRET = os.getenv("API_KEY_SECRET")
-ACCESS_TOKEN = os.getenv("ACCESS_TOKEN")
-ACCESS_TOKEN_SECRET = os.getenv("ACCESS_TOKEN_SECRET")
 
-client = tweepy.Client(
-    consumer_key=API_KEY,
-    consumer_secret=API_KEY_SECRET,
-    access_token=ACCESS_TOKEN,
-    access_token_secret=ACCESS_TOKEN_SECRET,
-)
+def post_to_x(text: str , keys) -> dict:
+    """
+    Post text to X and return a dict:
+      { "ok": True, "tweet_id": "...", "url": "..." }
+    or on failure:
+      { "ok": False, "error": "..." }
+    """
+    api_key = keys["api_key"]
+    api_key_secret = keys["api_key_secret"]
+    access_token = keys["access_token"]
+    access_token_secret = keys["access_token_secret"]
+
+    client = tweepy.Client(
+        consumer_key=api_key,
+        consumer_secret=api_key_secret,
+        access_token=access_token,
+        access_token_secret=access_token_secret,
+    )
+    try:
+        response = client.create_tweet(text=text)
+        tweet_id = response.data["id"]
+        url = f"https://x.com/i/web/status/{tweet_id}"
+        return {"ok": True, "tweet_id": tweet_id, "url": url}
+    except Exception as e:
+        return {"ok": False, "error": str(e)}
 
 
-def post_to_x(text: str) -> str:
-    response = client.create_tweet(text=text)
-    return response.data["id"]
+# need to add this doc string in the function cause it will be in the workflow !! 
