@@ -18,17 +18,11 @@ Table of Contents
   - [Installation](#installation)
   - [Configuration](#configuration)
   - [Run locally](#run-locally)
-- [Usage](#usage)
-  - [CLI examples](#cli-examples)
-  - [API examples](#api-examples)
 - [How it works (architecture)](#how-it-works-architecture)
 - [Customization](#customization)
 - [Development](#development)
-- [Testing](#testing)
-- [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [Security](#security)
-- [License](#license)
 - [Contact](#contact)
 - [Acknowledgements](#acknowledgements)
 - [FAQ](#faq)
@@ -58,14 +52,14 @@ Prerequisites
 - An LLM API key of Google ai studio
 - Optional: Docker
 
-Installation
+# Installation
 Clone the repo:
 ```bash
 git clone https://github.com/sharadvyas123/post-generator-agent.git
 cd post-generator-agent
 ```
 
-Install dependencies 
+# Install dependencies 
 ```bash
 python -m venv venv
 # for linux
@@ -78,7 +72,7 @@ pip install -r requirements.txt
 
 
 Configuration
-Create a .env file in the project root (or configure using the preferred config system). Example variables:
+- Create a .env file in the project root (or configure using the preferred config system). Example variables:
 ```env
 GOOGLE_API_KEY = "YOUR_API_KEY"
 ```
@@ -102,7 +96,6 @@ Customization
 Development
 - create  feature branches and open PRs for changes . 
 - Keep changes small and provide tests for logic-heavy features
-
 - Recommended: add integration tests for adapters that use sandbox/test credentials
 
 
